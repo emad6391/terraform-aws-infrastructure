@@ -1,0 +1,45 @@
+name: Terraform CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ------------------------
+      # Checkout Repository
+      # ------------------------
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ------------------------
+      # Configure AWS Credentials
+      # ------------------------
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-central-1
+
+      # ------------------------
+      # Setup Terraform
+      # ------------------------
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      # ------------------------
+      # Run Validation Script
+      # ------------------------
+      - name: Validate Infrastructure
+        run: bash ci-cd/validate.sh
+
+      # ------------------------
+      # Run Deployment Script
+      # ------------------------
+      - name: Terraform Plan
+        run: bash ci-cd/deploy.sh

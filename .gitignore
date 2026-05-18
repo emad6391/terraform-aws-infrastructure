@@ -1,0 +1,38 @@
+# Terraform
+
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+
+# Variables
+
+*.tfvars
+*.auto.tfvars
+
+# Sensitive files
+
+.env
+.env.*
+*.pem
+*.key
+
+# Kubernetes
+
+kubeconfig
+*.kubeconfig
+
+# IDE
+
+.vscode/
+.idea/
+
+# OS
+
+.DS_Store
+Thumbs.db
